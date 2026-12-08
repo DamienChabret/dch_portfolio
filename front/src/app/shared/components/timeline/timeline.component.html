@@ -1,7 +1,7 @@
 <div class="timeline">
   <div class="timeline-card" *ngFor="let career of listOfCareer">
     <div class="timeline-date">
-      <p *ngIf="career.endDate"> {{ career.beginDate | date:'MMMM yyyy'}} - {{ career.endDate | date:'MMMM yyyy' }} </p>
+      <p *ngIf="career.endDate"> {{ career.beginDate | date:'MMMM yyyy' | uppercase }} - {{ career.endDate | date:'MMMM yyyy' | uppercase }} </p>
       <p *ngIf="!career.endDate">  {{ career.beginDate | date:'MMMM yyyy' }} - En cours </p>
     </div>
     <div class="timeline-card__content ">

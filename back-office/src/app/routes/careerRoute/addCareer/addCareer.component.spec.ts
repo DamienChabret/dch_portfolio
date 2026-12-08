@@ -1,4 +1,5 @@
 import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { DialogRef } from '@angular/cdk/dialog';
 
 import { AddCareerComponent } from './addCareer.component';
 
@@ -8,7 +9,8 @@ describe('AddCareerComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ AddCareerComponent ]
+      imports: [ AddCareerComponent ],
+      providers: [{ provide: DialogRef, useValue: { close: jasmine.createSpy('close') } }],
     })
     .compileComponents();
   }));

@@ -1,5 +1,9 @@
 <div class="project-details" *ngIf="project !== undefined">
   <div class="project-details-img">
+    <app-primaryCarousel
+      *ngIf="project.images.length"
+      [listOfImages]="project.images">
+    </app-primaryCarousel>
   </div>
   <div class="project-details-content">
     <!-- left side -->
@@ -31,6 +35,9 @@
  
 </div>
 
-<div *ngIf="project === undefined">
+<div *ngIf="loadError" role="alert">
+  <p>Impossible de charger le projet pour le moment.</p>
+</div>
+<div *ngIf="project === undefined && !loadError">
   <p> le projet n'existe pas </p>
 </div>

@@ -1,12 +1,13 @@
 using api.Models;
 using api.Services;
 using api.Exceptions;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace api.Controllers
 {
     [ApiController]
-    [Route("api/projects")]
+    [Route("api/[controller]")]
     public class ProjectController(ProjectService _projectService) : ControllerBase
     {
         [HttpGet]
@@ -30,7 +31,7 @@ namespace api.Controllers
             try
             {
                 Project project = await _projectService.GetById(id);
-                return Ok(project); 
+                return Ok(project);
             }
             catch (ExceptionItemNotFound e)
             {
@@ -42,8 +43,9 @@ namespace api.Controllers
             }
 
         }
-        
+
         [HttpPost]
+        [Authorize(Roles = "portfolio-admin")]
         public async Task<IActionResult> Create([FromBody] Project newProject)
         {
             try
@@ -55,7 +57,40 @@ namespace api.Controllers
             {
                 return BadRequest(e.Message);
             }
+        }
 
+        [HttpPut("{id}")]
+        [Authorize(Roles = "portfolio-admin")]
+        public async Task<IActionResult> Update(string id, [FromBody] Project project)
+        {
+            try
+            {
+                await _projectService.Update(id, project);
+                return NoContent();
+            }
+            catch (ExceptionItemNotFound e)
+            {
+                return NotFound(e.Message);
+            }
+            catch (Exception e)
+            {
+                return BadRequest(e.Message);
+            }
+        }
+
+        [HttpDelete("{id}")]
+        [Authorize(Roles = "portfolio-admin")]
+        public async Task<IActionResult> Delete(string id)
+        {
+            try
+            {
+                await _projectService.Delete(id);
+                return Ok();
+            }
+            catch (Exception e)
+            {
+                return BadRequest(e.Message);
+            }
         }
     }
 }

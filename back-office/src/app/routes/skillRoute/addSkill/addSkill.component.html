@@ -1,14 +1,27 @@
-<div class="createSkill">
-  <form class="form" [formGroup]="skillForm" (ngSubmit)="onSubmit()">
-    <h1 class="form-title">Create skill</h1>
-
-    <mat-form-field appearance="fill" class="field half">
-      <mat-label>Nom</mat-label>
-      <input matInput formControlName="name" placeholder="Nom">
-    </mat-form-field>
-
-    <button matButton class="send-button" [disabled]="skillForm.invalid">
-      Envoyer
+<div class="w-full max-w-sm rounded-xl bg-slate-900 p-6 shadow-2xl">
+  <div class="mb-6 flex items-center justify-between">
+    <h1 class="text-xl font-semibold text-white">{{ isEditing ? 'Modifier une compétence' : 'Ajouter une compétence' }}</h1>
+    <button type="button" (click)="closeDialog()" class="text-slate-400 hover:text-white" aria-label="Fermer">
+      ✕
     </button>
+  </div>
+
+  <form [formGroup]="skillForm" (ngSubmit)="onSubmit()" class="flex flex-col gap-4">
+    <label class="flex flex-col gap-1 text-sm text-slate-300">
+      Nom <span class="text-red-400">*</span>
+      <input formControlName="name" type="text" placeholder="Ex: TypeScript"
+        class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-white outline-none focus:border-indigo-500" />
+    </label>
+
+    <div class="mt-2 flex justify-end gap-3">
+      <button type="button" (click)="closeDialog()"
+        class="rounded-lg px-4 py-2 text-sm text-slate-300 hover:bg-slate-800">
+        Annuler
+      </button>
+      <button type="submit" [disabled]="skillForm.invalid"
+        class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-40">
+        {{ isEditing ? 'Enregistrer' : 'Créer' }}
+      </button>
+    </div>
   </form>
 </div>

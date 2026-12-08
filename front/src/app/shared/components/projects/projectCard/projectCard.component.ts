@@ -1,7 +1,7 @@
 import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
-import { ProjectType } from '@models/ProjectType';
+import { ProjectType } from 'app/shared/models/ProjectType';
 import { CommonModule } from '@angular/common';
-import { Project } from '@models/Project';
+import { Project } from 'app/shared/models/Project';
 @Component({
   selector: 'app-projectCard',
   templateUrl: './projectCard.component.html',
@@ -14,7 +14,7 @@ export class ProjectCardComponent implements OnInit {
   public Project!: Project;
 
   @Output()
-  public projectEvent : EventEmitter<number> = new EventEmitter<number>();
+  public projectEvent: EventEmitter<string> = new EventEmitter<string>();
 
   constructor() { }
 

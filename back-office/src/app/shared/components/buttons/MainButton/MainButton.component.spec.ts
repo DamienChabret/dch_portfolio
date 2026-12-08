@@ -8,7 +8,7 @@ describe('MainButtonComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [MainButtonComponent],
+      imports: [MainButtonComponent],
     }).compileComponents();
   }));
 

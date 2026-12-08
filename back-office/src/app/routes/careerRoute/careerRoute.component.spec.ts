@@ -8,7 +8,7 @@ describe('CareerRouteComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ CareerRouteComponent ]
+      imports: [ CareerRouteComponent ]
     })
     .compileComponents();
   }));

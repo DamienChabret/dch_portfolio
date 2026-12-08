@@ -1,6 +1,8 @@
 <h1 class="route-title"> Projects </h1>
 
-@if(listOfProjects.length > 0) {
+@if (loadError) {
+  <p role="alert">Impossible de charger les projets pour le moment.</p>
+} @else if (listOfProjects.length > 0) {
   <div>
     <!-- On boucle sur les listes selon les types de projets -->
     <div *ngFor="let item of listOfProjectsByProjectType | keyvalue">
@@ -19,5 +21,5 @@
     </div>
   </div>
 } @else {
-  <p> aucun projets </p>
+  <p>aucun projet</p>
 }

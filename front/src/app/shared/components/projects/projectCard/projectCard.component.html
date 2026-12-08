@@ -1,5 +1,8 @@
 <div class="project-card" (click)="sendClickEvent()">
   <div class="project-img">
+    @if (Project.images.length) {
+      <img [src]="Project.images[0]" [alt]="'Aperçu du projet ' + Project.name" />
+    }
   </div>
   <div class="project-content">
     <p class="project-name"> {{ Project.name }}</p>

@@ -26,4 +26,20 @@ public class DegreeService(ApiDbContext _apiDbContext) : IBaseServiceInterface<D
         await _apiDbContext.Degrees.AddAsync(entity);
         await _apiDbContext.SaveChangesAsync();
     }
+
+    public async Task Update(string idEntity, Degree entity)
+    {
+        Degree existing = await _apiDbContext.Degrees.FirstOrDefaultAsync(x => x.Id == Guid.Parse(idEntity))
+            ?? throw new ExceptionItemNotFound("Degree entity not found");
+        entity.Id = existing.Id;
+        _apiDbContext.Entry(existing).CurrentValues.SetValues(entity);
+        await _apiDbContext.SaveChangesAsync();
+    }
+
+    public async Task Delete(string idEntity)
+    {
+        Degree degree = await GetById(idEntity);
+        _apiDbContext.Remove(degree);
+        await _apiDbContext.SaveChangesAsync();
+    }
 }

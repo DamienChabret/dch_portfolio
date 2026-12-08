@@ -1,24 +1,39 @@
-<div class="createDegree">
-  <form class="form" [formGroup]="degreeForm" (ngSubmit)="onSubmit()">
-      <!-- Nom -->
-      <mat-form-field appearance="fill" class="field half">
-        <mat-label>Nom</mat-label>
-        <input matInput formControlName="name" placeholder="Description">
-      </mat-form-field>
+<div class="w-full max-w-lg rounded-xl bg-slate-900 p-6 shadow-2xl">
+  <div class="mb-6 flex items-center justify-between">
+    <h1 class="text-xl font-semibold text-white">{{ isEditing ? 'Modifier un diplôme' : 'Ajouter un diplôme' }}</h1>
+    <button type="button" (click)="closeDialog()" class="text-slate-400 hover:text-white" aria-label="Fermer">
+      ✕
+    </button>
+  </div>
 
-      <!-- Description -->
-      <mat-form-field appearance="fill" class="field half">
-        <mat-label>Description</mat-label>
-        <input matInput formControlName="description" placeholder="Description">
-      </mat-form-field>
+  <form [formGroup]="degreeForm" (ngSubmit)="onSubmit()" class="flex flex-col gap-4">
+    <label class="flex flex-col gap-1 text-sm text-slate-300">
+      Nom <span class="text-red-400">*</span>
+      <input formControlName="name" type="text" placeholder="Nom du diplôme"
+        class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-white outline-none focus:border-indigo-500" />
+    </label>
 
-      <!-- Date d'obtention -->
-      <mat-form-field appearance="fill" class="field half">
-        <mat-label>Date d'obtention</mat-label>
-        <input matInput [matDatepicker]="picker" formControlName="dateObtained" placeholder="Date d'obtention">
-        <mat-hint>MM/DD/YYYY</mat-hint>
-        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
-        <mat-datepicker #picker></mat-datepicker>
-      </mat-form-field>
+    <label class="flex flex-col gap-1 text-sm text-slate-300">
+      Description <span class="text-red-400">*</span>
+      <input formControlName="description" type="text" placeholder="Description"
+        class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-white outline-none focus:border-indigo-500" />
+    </label>
+
+    <label class="flex flex-col gap-1 text-sm text-slate-300">
+      Date d'obtention <span class="text-red-400">*</span>
+      <input formControlName="dateObtained" type="date"
+        class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-white outline-none focus:border-indigo-500 [color-scheme:dark]" />
+    </label>
+
+    <div class="mt-2 flex justify-end gap-3">
+      <button type="button" (click)="closeDialog()"
+        class="rounded-lg px-4 py-2 text-sm text-slate-300 hover:bg-slate-800">
+        Annuler
+      </button>
+      <button type="submit" [disabled]="degreeForm.invalid"
+        class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-40">
+        {{ isEditing ? 'Enregistrer' : 'Créer' }}
+      </button>
+    </div>
   </form>
 </div>

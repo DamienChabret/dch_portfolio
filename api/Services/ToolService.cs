@@ -10,7 +10,7 @@ public class ToolService(ApiDbContext _apiDbContext) : IBaseServiceInterface<Too
 {
     public async Task<Tool> GetById(string idEntity)
     {
-        Tool tool =  await _apiDbContext.Tools.FirstOrDefaultAsync(x => x.Id == Guid.Parse(idEntity));
+        Tool tool = await _apiDbContext.Tools.FirstOrDefaultAsync(x => x.Id == Guid.Parse(idEntity));
         return tool ?? throw new ExceptionItemNotFound("Tool entity not found");
     }
 
@@ -25,6 +25,21 @@ public class ToolService(ApiDbContext _apiDbContext) : IBaseServiceInterface<Too
             entity.Id = Guid.NewGuid();
 
         await _apiDbContext.Tools.AddAsync(entity);
+        await _apiDbContext.SaveChangesAsync();
+    }
+
+    public async Task Update(string idEntity, Tool entity)
+    {
+        Tool existing = await GetById(idEntity);
+        entity.Id = existing.Id;
+        _apiDbContext.Entry(existing).CurrentValues.SetValues(entity);
+        await _apiDbContext.SaveChangesAsync();
+    }
+
+    public async Task Delete(string idEntity)
+    {
+        Tool tool = await GetById(idEntity);
+        _apiDbContext.Remove(tool);
         await _apiDbContext.SaveChangesAsync();
     }
 }

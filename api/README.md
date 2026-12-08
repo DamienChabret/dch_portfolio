@@ -40,3 +40,7 @@ dotnet format
 
 * Services
 Liste des services
+
+
+Autorisation github 
+-> fine grained token : Dans repositories : content, en readonly uniquement

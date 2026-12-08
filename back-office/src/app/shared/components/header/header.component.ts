@@ -1,6 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RoutesConfig } from 'app/configs/routes.config';
 import { RouterModule } from '@angular/router';
+import { KeycloakAuthService } from '@services/keycloak-auth.service';
 
 @Component({
   standalone: true,
@@ -9,9 +10,11 @@ import { RouterModule } from '@angular/router';
   styleUrls: ['./header.component.css'],
   imports: [RouterModule]
 })
-export class HeaderComponent implements OnInit {
+export class HeaderComponent {
   readonly routesConfig = RoutesConfig;
-  constructor() {}
+  private readonly auth = inject(KeycloakAuthService);
 
-  ngOnInit() {}
+  public logout(): Promise<void> {
+    return this.auth.logout();
+  }
 }

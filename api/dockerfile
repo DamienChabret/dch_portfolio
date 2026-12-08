@@ -1,0 +1,25 @@
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+WORKDIR /src
+
+COPY api/api.csproj api/
+RUN dotnet restore api/api.csproj
+COPY api/ api/
+COPY resume_template/ resume_template/
+RUN dotnet publish api/api.csproj --configuration Release --output /app/publish --no-restore
+
+FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS runtime
+RUN apt-get update \
+    && DEBIAN_FRONTEND=noninteractive apt-get install --yes --no-install-recommends \
+        cm-super \
+        texlive-fonts-recommended \
+        texlive-lang-french \
+        texlive-latex-extra \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY --from=build /app/publish .
+COPY --from=build /src/resume_template ./resume_template
+ENV ASPNETCORE_URLS=http://+:8080
+ENV ResumeTemplatePath=/app/resume_template
+EXPOSE 8080
+ENTRYPOINT ["dotnet", "api.dll"]

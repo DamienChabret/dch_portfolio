@@ -1,0 +1,153 @@
+<div class="mx-auto max-w-4xl p-6">
+  <div class="mb-8">
+    <h1 class="text-2xl font-bold text-white">Paramètres</h1>
+    <p class="text-sm text-slate-400">Synchronisation et génération de CV</p>
+  </div>
+
+  <section class="mb-8 rounded-xl border border-slate-800 bg-slate-900 p-5">
+    <h2 class="text-base font-semibold text-white">GitHub</h2>
+    <p class="mt-1 text-sm text-slate-400">
+      Importe les dépôts marqués avec le sujet « Portfolio ». Les dépôts déjà importés ne sont pas dupliqués.
+    </p>
+    <button type="button" (click)="synchronizeWithGithub()" [disabled]="isSyncing()"
+      class="mt-4 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-40">
+      {{ isSyncing() ? 'Synchronisation...' : 'Synchroniser avec GitHub' }}
+    </button>
+  </section>
+
+  <section class="rounded-xl border border-slate-800 bg-slate-900 p-5">
+    <h2 class="text-base font-semibold text-white">Générer un CV</h2>
+    <p class="mt-1 text-sm text-slate-400">
+      Choisis les contenus et tes coordonnées. Le document est généré en PDF, au format classique ou stylisé.
+    </p>
+
+    @if (loadError()) {
+      <p class="mt-4 text-sm text-red-300" role="alert">Les données du CV n'ont pas pu être chargées.</p>
+    } @else if (isLoadingResumeData()) {
+      <p class="mt-4 text-sm text-slate-400" role="status">Chargement des données...</p>
+    } @else {
+      <form [formGroup]="resumeForm" class="mt-5 space-y-6">
+        <div class="grid gap-4 sm:grid-cols-2">
+          <label class="flex flex-col gap-1 text-sm text-slate-300">
+            Nom affiché <span class="text-red-400">*</span>
+            <input formControlName="name" maxlength="100"
+              class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-white outline-none focus:border-indigo-500" />
+          </label>
+          <label class="flex flex-col gap-1 text-sm text-slate-300">
+            E-mail
+            <input formControlName="email" type="email" maxlength="254"
+              class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-white outline-none focus:border-indigo-500" />
+          </label>
+          <label class="flex flex-col gap-1 text-sm text-slate-300">
+            Téléphone
+            <input formControlName="phoneNumber" maxlength="30"
+              class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-white outline-none focus:border-indigo-500" />
+          </label>
+          <label class="flex flex-col gap-1 text-sm text-slate-300">
+            Ville
+            <input formControlName="city" maxlength="50"
+              class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-white outline-none focus:border-indigo-500" />
+          </label>
+          <label class="flex flex-col gap-1 text-sm text-slate-300">
+            Code postal
+            <input formControlName="zipCode" maxlength="20"
+              class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-white outline-none focus:border-indigo-500" />
+          </label>
+          <label class="flex flex-col gap-1 text-sm text-slate-300">
+            Site web
+            <input formControlName="website" type="url" maxlength="250"
+              class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-white outline-none focus:border-indigo-500" />
+          </label>
+          <label class="flex flex-col gap-1 text-sm text-slate-300">
+            Libellé du site
+            <input formControlName="websiteLabel" maxlength="100"
+              class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-white outline-none focus:border-indigo-500" />
+          </label>
+          <label class="flex flex-col gap-1 text-sm text-slate-300">
+            Profil LinkedIn (identifiant)
+            <input formControlName="linkedin" maxlength="100"
+              class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-white outline-none focus:border-indigo-500" />
+          </label>
+          <label class="flex flex-col gap-1 text-sm text-slate-300">
+            Profil GitHub (identifiant)
+            <input formControlName="github" maxlength="100"
+              class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-white outline-none focus:border-indigo-500" />
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-1 text-sm text-slate-300">
+          Profil / accroche
+          <textarea formControlName="description" rows="3" maxlength="2000"
+            class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-white outline-none focus:border-indigo-500"></textarea>
+        </label>
+
+        <div class="grid gap-5 sm:grid-cols-2">
+          <fieldset>
+            <legend class="mb-2 text-sm font-semibold text-white">Projets</legend>
+            @for (project of projects; track project.id) {
+              <label class="flex items-start gap-2 py-1 text-sm text-slate-300">
+                <input type="checkbox" [checked]="isSelected('projects', project.id)"
+                  (change)="toggleSelection('projects', project.id, $event)" />
+                <span>{{ project.name }}</span>
+              </label>
+            } @empty {
+              <p class="text-sm text-slate-500">Aucun projet.</p>
+            }
+          </fieldset>
+
+          <fieldset>
+            <legend class="mb-2 text-sm font-semibold text-white">Expériences</legend>
+            @for (career of careers; track career.id) {
+              <label class="flex items-start gap-2 py-1 text-sm text-slate-300">
+                <input type="checkbox" [checked]="isSelected('careers', career.id)"
+                  (change)="toggleSelection('careers', career.id, $event)" />
+                <span>{{ career.name }} — {{ career.place }}</span>
+              </label>
+            } @empty {
+              <p class="text-sm text-slate-500">Aucune expérience.</p>
+            }
+          </fieldset>
+
+          <fieldset>
+            <legend class="mb-2 text-sm font-semibold text-white">Diplômes</legend>
+            @for (degree of degrees; track degree.id) {
+              <label class="flex items-start gap-2 py-1 text-sm text-slate-300">
+                <input type="checkbox" [checked]="isSelected('degrees', degree.id)"
+                  (change)="toggleSelection('degrees', degree.id, $event)" />
+                <span>{{ degree.name }}</span>
+              </label>
+            } @empty {
+              <p class="text-sm text-slate-500">Aucun diplôme.</p>
+            }
+          </fieldset>
+
+          <fieldset>
+            <legend class="mb-2 text-sm font-semibold text-white">Compétences</legend>
+            @for (skill of skills; track skill.id) {
+              <label class="flex items-start gap-2 py-1 text-sm text-slate-300">
+                <input type="checkbox" [checked]="isSelected('skills', skill.id)"
+                  (change)="toggleSelection('skills', skill.id, $event)" />
+                <span>{{ skill.name }}</span>
+              </label>
+            } @empty {
+              <p class="text-sm text-slate-500">Aucune compétence.</p>
+            }
+          </fieldset>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <button type="button" (click)="generateResume('Classic')"
+            [disabled]="resumeForm.invalid || isGenerating()"
+            class="rounded-lg bg-slate-700 px-4 py-2 text-sm font-medium text-white transition hover:bg-slate-600 disabled:cursor-not-allowed disabled:opacity-40">
+            {{ isGenerating() ? 'Génération...' : 'Télécharger le CV classique' }}
+          </button>
+          <button type="button" (click)="generateResume('Styled')"
+            [disabled]="resumeForm.invalid || isGenerating()"
+            class="rounded-lg bg-fuchsia-700 px-4 py-2 text-sm font-medium text-white transition hover:bg-fuchsia-600 disabled:cursor-not-allowed disabled:opacity-40">
+            {{ isGenerating() ? 'Génération...' : 'Télécharger le CV stylisé' }}
+          </button>
+        </div>
+      </form>
+    }
+  </section>
+</div>

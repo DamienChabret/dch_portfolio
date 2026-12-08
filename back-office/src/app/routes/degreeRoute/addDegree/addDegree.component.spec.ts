@@ -1,4 +1,5 @@
 import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { DialogRef } from '@angular/cdk/dialog';
 
 import { AddDegreeComponent } from './addDegree.component';
 
@@ -8,7 +9,8 @@ describe('AddDegreeComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ AddDegreeComponent ]
+      imports: [ AddDegreeComponent ],
+      providers: [{ provide: DialogRef, useValue: { close: jasmine.createSpy('close') } }],
     })
     .compileComponents();
   }));

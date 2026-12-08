@@ -1,4 +1,7 @@
 export const environment = {
-  production: false,
-  apiUrl: 'https://api.monapp.com',
+  production: true,
+  apiUrl: 'https://api.monapp.com/',
+  keycloakUrl: 'https://keycloak.monapp.com',
+  keycloakRealm: 'portfolio',
+  keycloakClientId: 'portfolio-admin',
 };

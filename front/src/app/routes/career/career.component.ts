@@ -1,8 +1,8 @@
 import { CommonModule } from '@angular/common';
 import {Component, inject, OnInit} from '@angular/core';
-import { Career } from '@models/Career';
+import { Career } from 'app/shared/models/Career';
 import { TimelineComponent } from '@components/timeline/timeline.component';
-import { CareerService } from '@services/CareerService';
+import { CareerService } from 'app/core/services/CareerService';
 @Component({
   selector: 'app-career',
   templateUrl: './career.component.html',
@@ -13,14 +13,21 @@ import { CareerService } from '@services/CareerService';
 export class CareerComponent implements OnInit {
   private projectService : CareerService = inject(CareerService);
   listOfCareers : Career[] = [];
+  loadError = false;
 
   constructor() { }
 
   async ngOnInit() {
-    // On trie par ordre de plus récent au plus ancien
-    this.listOfCareers = (await this.projectService.getAll()).sort((a: Career, b : Career) => {
-      return a.beginDate.valueOf() - b.beginDate.valueOf()
-    });
+    this.sortCareerDesc();
   }
 
+  private async sortCareerDesc() {
+    try {
+      this.listOfCareers = (await this.projectService.getAll()).sort((a: Career, b : Career) => {
+        return new Date(b.beginDate).getTime() - new Date(a.beginDate).getTime();
+      });
+    } catch {
+      this.loadError = true;
+    }
+  }
 }

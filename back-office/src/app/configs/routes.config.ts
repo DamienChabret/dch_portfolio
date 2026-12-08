@@ -4,5 +4,6 @@ export const RoutesConfig = {
   DEGREES: "degrees",
   PROJECTS: "projects",
   SKILLS: "skills",
-  TOOLS: "tools"
+  TOOLS: "tools",
+  SETTINGS: "settings"
 };

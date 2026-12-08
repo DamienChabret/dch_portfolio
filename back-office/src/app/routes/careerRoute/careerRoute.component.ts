@@ -1,34 +1,76 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { MatTableModule } from '@angular/material/table';
-import { Career } from '@models/Career';
-import { CareerService } from '@services/CareerService';
+import { Dialog } from '@angular/cdk/dialog';
+import { Career } from 'app/shared/models/Career';
+import { CareerService } from 'app/core/services/CareerService';
 import { AddButtonComponent } from "@components/buttons/AddButton/AddButton.component";
 import { AddCareerComponent } from './addCareer/addCareer.component';
+import { NotificationService } from '@utils/NotificationManager';
 
 @Component({
   selector: 'app-career-route',
   templateUrl: './careerRoute.component.html',
-  styleUrls: ['./careerRoute.component.css'],
   standalone: true,
-  imports: [MatTableModule, AddButtonComponent, AddCareerComponent]
+  imports: [AddButtonComponent],
 })
 export class CareerRouteComponent implements OnInit {
-  private careerService : CareerService = inject(CareerService);
-  public careers : Career[] = [];
-  public displayedColumns: string[] = ['Id', 'Name', 'ShortDescription', 'Description', 'Place', 'BeginDate', 'EndDate', 'Context'];
-  public displayAddModal! : boolean;
+  private careerService: CareerService = inject(CareerService);
+  private dialog: Dialog = inject(Dialog);
+  private notificationService = inject(NotificationService);
+
+  public careers: Career[] = [];
+
+  public columns: { key: keyof Career; label: string }[] = [
+    { key: 'name', label: 'Nom' },
+    { key: 'shortDescription', label: 'Résumé' },
+    { key: 'place', label: 'Lieu' },
+    { key: 'beginDate', label: 'Début' },
+    { key: 'endDate', label: 'Fin' },
+    { key: 'context', label: 'Contexte' },
+  ];
 
   ngOnInit() {
     this.getAllCareers();
   }
 
-  async getAllCareers() {
-    this.careers = await this.careerService.getAllAsync();
+  private async getAllCareers() {
+    try {
+      this.careers = await this.careerService.getAllAsync();
+    } catch {
+      this.notificationService.error('Impossible de charger les expériences.');
+    }
   }
 
-  public toggleAddModal() : void {
-    this.displayAddModal = !this.displayAddModal;
-    this.getAllCareers();
+  public openAddCareerDialog(): void {
+    this.openCareerDialog();
   }
 
+  public openEditCareerDialog(career: Career): void {
+    this.openCareerDialog(career);
+  }
+
+  private openCareerDialog(career?: Career): void {
+    const dialogRef = this.dialog.open<Career | undefined>(AddCareerComponent, {
+      backdropClass: 'bg-slate-950/70',
+      panelClass: 'add-career-panel',
+      data: career,
+    });
+
+    dialogRef.closed.subscribe((result) => {
+      if (result) {
+        this.careers = this.careers.some((item) => item.id === result.id)
+          ? this.careers.map((item) => item.id === result.id ? result : item)
+          : [...this.careers, result];
+      }
+    });
+  }
+
+  public async deleteCareer(careerId: string) {
+    try {
+      await this.careerService.deleteAsync(careerId.toString());
+      this.careers = this.careers.filter((career) => career.id !== careerId);
+      this.notificationService.success('Expérience supprimée.');
+    } catch {
+      this.notificationService.error("Impossible de supprimer l'expérience.");
+    }
+  }
 }

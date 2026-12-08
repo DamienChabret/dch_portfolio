@@ -8,7 +8,7 @@ describe('ToolRouteComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ ToolRouteComponent ]
+      imports: [ ToolRouteComponent ]
     })
     .compileComponents();
   }));

@@ -1,4 +1,8 @@
 <div class="career">
   <h1 class="route-title"> Carrière </h1>
-  <app-timeline [listOfCareer]="listOfCareers"> </app-timeline>
+  @if (loadError) {
+    <p role="alert">Impossible de charger le parcours pour le moment.</p>
+  } @else {
+    <app-timeline [listOfCareer]="listOfCareers"> </app-timeline>
+  }
 </div>

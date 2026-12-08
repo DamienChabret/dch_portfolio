@@ -29,7 +29,7 @@ namespace api.Migrations
                         .HasColumnType("uuid");
 
                     b.Property<DateTime>("BeginDate")
-                        .HasColumnType("timestamp with time zone");
+                        .HasColumnType("timestamp without time zone");
 
                     b.Property<int>("Context")
                         .HasColumnType("integer");
@@ -40,7 +40,7 @@ namespace api.Migrations
                         .HasColumnType("character varying(1000)");
 
                     b.Property<DateTime?>("EndDate")
-                        .HasColumnType("timestamp with time zone");
+                        .HasColumnType("timestamp without time zone");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -68,11 +68,8 @@ namespace api.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
-                    b.Property<Guid>("CareerId")
-                        .HasColumnType("uuid");
-
                     b.Property<DateTime>("DateObtained")
-                        .HasColumnType("timestamp with time zone");
+                        .HasColumnType("timestamp without time zone");
 
                     b.Property<string>("Description")
                         .IsRequired()
@@ -83,8 +80,6 @@ namespace api.Migrations
                         .HasColumnType("text");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("CareerId");
 
                     b.ToTable("Degrees");
                 });
@@ -105,10 +100,14 @@ namespace api.Migrations
                         .HasMaxLength(250)
                         .HasColumnType("character varying(250)");
 
+                    b.Property<string[]>("Images")
+                        .IsRequired()
+                        .HasColumnType("text[]");
+
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasMaxLength(25)
-                        .HasColumnType("character varying(25)");
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
 
                     b.Property<string>("ShortDescription")
                         .IsRequired()
@@ -179,17 +178,6 @@ namespace api.Migrations
                     b.HasIndex("ProjectId");
 
                     b.ToTable("Tools");
-                });
-
-            modelBuilder.Entity("api.Models.Degree", b =>
-                {
-                    b.HasOne("api.Models.Career", "Career")
-                        .WithMany()
-                        .HasForeignKey("CareerId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Career");
                 });
 
             modelBuilder.Entity("api.Models.Skill", b =>

@@ -3,7 +3,7 @@
 }
 
 .project-details-img {
-   height: 200px;
+   min-height: 200px;
    background: linear-gradient(blue, pink);
 }
 

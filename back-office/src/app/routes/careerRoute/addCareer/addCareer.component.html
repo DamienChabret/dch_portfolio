@@ -1,55 +1,67 @@
-<div class="createCareer">
-  <form class="form" [formGroup]="careerForm" (ngSubmit)="onSubmit()">
-    <h1 class="form-title">Create Career</h1>
-
-    <!-- Nom -->
-    <mat-form-field appearance="fill" class="field half">
-      <mat-label>Nom</mat-label>
-      <input matInput formControlName="name" placeholder="Nom">
-    </mat-form-field>
-
-    <!-- Lieu -->
-    <mat-form-field appearance="fill" class="field half">
-      <mat-label>Lieu</mat-label>
-      <input matInput formControlName="place" placeholder="Lieu">
-    </mat-form-field>
-
-    <!-- Short description -->
-    <mat-form-field appearance="fill" class="field half">
-      <mat-label>Short description</mat-label>
-      <input matInput formControlName="shortDescription" placeholder="Short description">
-    </mat-form-field>
-
-    <!-- Description -->
-    <mat-form-field appearance="fill" class="field half">
-      <mat-label>Description</mat-label>
-      <input matInput formControlName="description" placeholder="Description">
-    </mat-form-field>
-
-    <!-- Date de début -->
-    <mat-form-field appearance="fill" class="field half">
-      <mat-label>Date de début</mat-label>
-      <input matInput type="date" formControlName="beginDate" placeholder="Date de début">
-    </mat-form-field>
-
-    <!-- Date de fin -->
-    <mat-form-field appearance="fill" class="field half">
-      <mat-label>Date de fin</mat-label>
-      <input matInput type="date" formControlName="endDate" placeholder="Date de fin">
-    </mat-form-field>
-
-    <!-- Contexte -->
-     <mat-form-field appearance="fill" class="field half">
-      <mat-label>Contexte</mat-label>
-      <mat-select>
-        @for (contextType of careerContextList; track contextType) {
-          <mat-option [value]="contextType">{{contextType}}</mat-option>
-        }
-      </mat-select>
-     </mat-form-field>
-
-    <button matButton class="send-button" [disabled]="careerForm.invalid">
-      Envoyer
+<div class="w-full max-w-2xl rounded-xl bg-slate-900 p-6 shadow-2xl">
+  <div class="mb-6 flex items-center justify-between">
+    <h1 class="text-xl font-semibold text-white">{{ isEditing ? 'Modifier une expérience' : 'Ajouter une expérience' }}</h1>
+    <button type="button" (click)="closeDialog()" class="text-slate-400 hover:text-white" aria-label="Fermer">
+      ✕
     </button>
+  </div>
+
+  <form [formGroup]="careerForm" (ngSubmit)="onSubmit()" class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+    <label class="flex flex-col gap-1 text-sm text-slate-300">
+      Nom <span class="text-red-400">*</span>
+      <input formControlName="name" type="text" placeholder="Intitulé du poste"
+        class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-white outline-none focus:border-indigo-500" />
+    </label>
+
+    <label class="flex flex-col gap-1 text-sm text-slate-300">
+      Lieu <span class="text-red-400">*</span>
+      <input formControlName="place" type="text" placeholder="Entreprise / Ville"
+        class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-white outline-none focus:border-indigo-500" />
+    </label>
+
+    <label class="col-span-full flex flex-col gap-1 text-sm text-slate-300">
+      Description <span class="text-red-400">*</span>
+      <textarea formControlName="description" rows="3" placeholder="Description détaillée"
+        class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-white outline-none focus:border-indigo-500"></textarea>
+    </label>
+
+    <label class="col-span-full flex flex-col gap-1 text-sm text-slate-300">
+      Résumé <span class="text-red-400">*</span>
+      <input formControlName="shortDescription" type="text" placeholder="Résumé de l'expérience"
+        class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-white outline-none focus:border-indigo-500" />
+    </label>
+
+    <label class="flex flex-col gap-1 text-sm text-slate-300">
+      Date de début <span class="text-red-400">*</span>
+      <input formControlName="beginDate" type="date"
+        class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-white outline-none focus:border-indigo-500 [color-scheme:dark]" />
+    </label>
+
+    <label class="flex flex-col gap-1 text-sm text-slate-300">
+      Date de fin
+      <input formControlName="endDate" type="date"
+        class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-white outline-none focus:border-indigo-500 [color-scheme:dark]" />
+    </label>
+
+    <label class="col-span-full flex flex-col gap-1 text-sm text-slate-300">
+      Contexte <span class="text-red-400">*</span>
+      <select formControlName="context"
+        class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-white outline-none focus:border-indigo-500">
+        @for (contextType of careerContextList; track contextType) {
+          <option [value]="contextType">{{ contextType }}</option>
+        }
+      </select>
+    </label>
+
+    <div class="col-span-full mt-2 flex justify-end gap-3">
+      <button type="button" (click)="closeDialog()"
+        class="rounded-lg px-4 py-2 text-sm text-slate-300 hover:bg-slate-800">
+        Annuler
+      </button>
+      <button type="submit" [disabled]="careerForm.invalid"
+        class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-40">
+        {{ isEditing ? 'Enregistrer' : 'Créer' }}
+      </button>
+    </div>
   </form>
 </div>

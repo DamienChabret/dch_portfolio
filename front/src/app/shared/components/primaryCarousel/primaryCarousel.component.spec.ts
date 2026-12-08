@@ -11,7 +11,7 @@ describe('PrimaryCarouselComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ PrimaryCarouselComponent ]
+      imports: [ PrimaryCarouselComponent ]
     })
     .compileComponents();
   }));

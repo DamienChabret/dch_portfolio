@@ -4,6 +4,7 @@ import { By } from '@angular/platform-browser';
 import { DebugElement } from '@angular/core';
 
 import { ProjectComponent } from './project.component';
+import { provideRouter } from '@angular/router';
 
 describe('ProjectComponent', () => {
   let component: ProjectComponent;
@@ -11,7 +12,8 @@ describe('ProjectComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ ProjectComponent ]
+      imports: [ ProjectComponent ],
+      providers: [provideRouter([])],
     })
     .compileComponents();
   }));

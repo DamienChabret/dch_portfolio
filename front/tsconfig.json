@@ -22,8 +22,8 @@
     "lib": ["ES2022", "dom"],
     "paths": {
       "@components/*": ["app/shared/components/*"],
-      "@models/*": ["app/shared/features/models/*"],
-      "@services/*": ["app/shared/features/services/*"],
+      "@models/*": ["app/shared/models/*"],
+      "@services/*": ["app/core/services/*"],
       "@utils/*": ["app/shared/utils/*"],
       "@routes/*": ["app/routes/*"],
       "@environments/*": ["environments/*"]

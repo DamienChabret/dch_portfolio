@@ -8,7 +8,7 @@ describe('DegreeRouteComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ DegreeRouteComponent ]
+      imports: [ DegreeRouteComponent ]
     })
     .compileComponents();
   }));

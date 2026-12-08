@@ -8,7 +8,7 @@ describe('ProjectRouteComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ ProjectRouteComponent ]
+      imports: [ ProjectRouteComponent ]
     })
     .compileComponents();
   }));

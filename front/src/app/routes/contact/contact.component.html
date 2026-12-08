@@ -22,8 +22,14 @@
       <textarea matInput formControlName="message" placeholder="Message"></textarea>
     </mat-form-field>
 
-    <button matButton class="send-button" [disabled]="form.invalid">
-      Envoyer
+    <button matButton class="send-button" [disabled]="form.invalid || isSending()">
+      {{ isSending() ? 'Envoi en cours...' : 'Envoyer' }}
     </button>
+    @if (status() === 'success') {
+      <p role="status">Message envoyé. Merci pour ton message.</p>
+    }
+    @if (status() === 'error') {
+      <p role="alert">L'envoi a échoué. Réessaie plus tard.</p>
+    }
   </form>
 </div>

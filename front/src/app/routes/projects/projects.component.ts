@@ -1,10 +1,10 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Project } from '@models/Project';
+import { Project } from 'app/shared/models/Project';
 import { ProjectCardComponent } from '@components/projects/projectCard/projectCard.component';
 import { Router } from '@angular/router';
 import { RoutesConfig } from 'app/configs/routes.config';
-import {ProjectService} from "@services/ProjectService";
+import {ProjectService} from "app/core/services/ProjectService";
 
 @Component({
   selector: 'app-projects',
@@ -18,12 +18,18 @@ export class ProjectsComponent implements OnInit {
   private projectService : ProjectService = inject(ProjectService);
   listOfProjectsByProjectType : Map<string, Project[]> = null!;
   listOfProjects : Project[] = [];
+  loadError = false;
   constructor(router : Router) { }
 
   async ngOnInit() {
     this.listOfProjectsByProjectType = new Map<string, Project[]>();
 
-    this.listOfProjects = await this.projectService.getAll();
+    try {
+      this.listOfProjects = await this.projectService.getAll();
+    } catch {
+      this.loadError = true;
+      return;
+    }
 
     // On trie les projets par catégories
     this.listOfProjects.forEach(x => {
@@ -34,7 +40,7 @@ export class ProjectsComponent implements OnInit {
     });
   }
 
-  navigateToProjectDetails(id: number) {
+  navigateToProjectDetails(id: string) {
     this.router.navigateByUrl(RoutesConfig.PROJECT(id));
   }
 }

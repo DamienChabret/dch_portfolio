@@ -8,7 +8,7 @@ describe('SkillRouteComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ SkillRouteComponent ]
+      imports: [ SkillRouteComponent ]
     })
     .compileComponents();
   }));

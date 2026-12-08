@@ -1,5 +1,5 @@
 import {Component, Input, LOCALE_ID, OnInit} from '@angular/core';
-import { Career } from '@models/Career';
+import { Career } from 'app/shared/models/Career';
 import { CommonModule } from '@angular/common';
 
 @Component({

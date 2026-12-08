@@ -1,47 +1,53 @@
-import { Component, EventEmitter, inject, Output } from '@angular/core';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatButtonModule } from '@angular/material/button';
-import { FormsModule, FormGroup, FormControl, Validators, ReactiveFormsModule} from '@angular/forms';
-import { CommonModule } from '@angular/common';
-import { MatInputModule } from '@angular/material/input';
-import { MatOption } from "@angular/material/core";
-import { MatSelectModule } from '@angular/material/select';
-import { SkillService } from '@services/SkillService';
-import { Skill } from "@models/Skill";
+import { Component, inject } from '@angular/core';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
+import { Skill } from 'app/shared/models/Skill';
+import { SkillService } from 'app/core/services/SkillService';
 import { NotificationService } from '@utils/NotificationManager';
 
 @Component({
   selector: 'app-add-skill',
   templateUrl: './addSkill.component.html',
-  styleUrls: ['./addSkill.component.css'],
   standalone: true,
-  imports: [MatFormFieldModule, MatButtonModule, FormsModule, CommonModule, ReactiveFormsModule, MatInputModule, MatOption, MatSelectModule]
+  imports: [ReactiveFormsModule],
 })
-export class AddSkillComponent  {
-  @Output()
-  public addSkill : EventEmitter<void> = new EventEmitter<void>();
+export class AddSkillComponent {
+  private dialogRef = inject(DialogRef<Skill | undefined>);
+  private readonly existingSkill = inject(DIALOG_DATA, { optional: true }) as Skill | null;
+  private skillService = inject(SkillService);
+  private notificationService = inject(NotificationService);
+  public isEditing = !!this.existingSkill;
 
-  private skillService : SkillService = inject(SkillService);
-  private notificationService : NotificationService = inject(NotificationService);
-  
-  public skillForm : FormGroup = new FormGroup({
-    name: new FormControl('', [Validators.required])
+  public skillForm = new FormGroup({
+    name: new FormControl(this.existingSkill?.name ?? '', { nonNullable: true, validators: [Validators.required, Validators.maxLength(50)] }),
   });
 
   async onSubmit() {
-    const skill : Skill = {
-      Name: this.skillForm.value.name
+    if (this.skillForm.invalid) return;
+
+    const skill: Skill = {
+      ...(this.existingSkill ?? {}),
+      name: this.skillForm.controls.name.value,
     };
-    const response = await this.skillService.addAsync(skill);
-    if(response == null ) {
-      this.notificationService.error("Erreur inconnu")
+
+    try {
+      let response: Skill;
+      if (this.existingSkill?.id) {
+        await this.skillService.updateAsync(this.existingSkill.id, skill);
+        response = skill;
+      } else {
+        response = await this.skillService.addAsync(skill);
+      }
+      this.notificationService.success(this.isEditing ? 'Compétence modifiée.' : 'Compétence créée.');
+      this.dialogRef.close(response);
+    } catch {
+      this.notificationService.error(this.isEditing
+        ? 'Impossible de modifier la compétence.'
+        : 'Impossible de créer la compétence.');
     }
-    else {
-      console.log(response);
-      this.notificationService.success("Gooood");
-    }
-    this.addSkill.emit();
   }
 
+  closeDialog() {
+    this.dialogRef.close();
+  }
 }
- 

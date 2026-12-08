@@ -11,7 +11,7 @@ describe('CareerComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ CareerComponent ]
+      imports: [ CareerComponent ]
     })
     .compileComponents();
   }));

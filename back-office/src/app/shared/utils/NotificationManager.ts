@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { AppNotificationType, InAppNotification } from '@models/InterfaceNotificationInApp';
+import { AppNotificationType, InAppNotification } from 'app/shared/models/InterfaceNotificationInApp';
 import { BehaviorSubject } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })

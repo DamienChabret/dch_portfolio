@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { InAppNotification } from '@models/InterfaceNotificationInApp';
+import { InAppNotification } from 'app/shared/models/InterfaceNotificationInApp';
 import { NotificationService } from '@utils/NotificationManager';
 import { NotificationComponent } from '../notificationComponent/notification.component';
 import { CommonModule } from '@angular/common';

@@ -4,6 +4,7 @@ import { By } from '@angular/platform-browser';
 import { DebugElement } from '@angular/core';
 
 import { ProjectCardComponent } from './projectCard.component';
+import { ProjectType } from 'app/shared/models/ProjectType';
 
 describe('ProjectCardComponent', () => {
   let component: ProjectCardComponent;
@@ -11,7 +12,7 @@ describe('ProjectCardComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ ProjectCardComponent ]
+      imports: [ ProjectCardComponent ]
     })
     .compileComponents();
   }));
@@ -19,6 +20,7 @@ describe('ProjectCardComponent', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(ProjectCardComponent);
     component = fixture.componentInstance;
+    component.Project = { id: '1', name: 'Projet', shortDescription: '', description: '', type: ProjectType.DATA, images: [] };
     fixture.detectChanges();
   });
 

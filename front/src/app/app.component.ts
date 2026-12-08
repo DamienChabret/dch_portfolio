@@ -24,7 +24,7 @@ registerLocaleData(localeFr);
         <div class="content-padding">
           <router-outlet></router-outlet>
         </div>
-        <app-footer></app-footer>
+        <!-- <app-footer></app-footer> -->
       </div>
       <app-notification-container></app-notification-container>
   `,

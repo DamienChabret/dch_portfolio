@@ -11,7 +11,7 @@ describe('HomeRouteComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ HomeRouteComponent ]
+      imports: [ HomeRouteComponent ]
     })
     .compileComponents();
   }));

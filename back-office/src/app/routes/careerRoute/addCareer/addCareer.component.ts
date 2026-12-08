@@ -1,53 +1,78 @@
 import { Component, inject } from '@angular/core';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatButtonModule } from '@angular/material/button';
-import { FormsModule, FormGroup, FormControl, Validators, ReactiveFormsModule} from '@angular/forms';
-import { CommonModule } from '@angular/common';
-import { MatInputModule } from '@angular/material/input';
-import { MatOption } from "@angular/material/core";
-import {MatSelectModule} from '@angular/material/select';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
+import { Career } from 'app/shared/models/Career';
+import { CareerContext } from 'app/shared/models/CareerContext';
+import { CareerService } from 'app/core/services/CareerService';
 import { NotificationService } from '@utils/NotificationManager';
-import { CareerService } from '@services/CareerService';
-import { Career } from '@models/Career';
-import { CareerContext } from '@models/CareerContext';
 
 @Component({
   selector: 'app-add-career',
   templateUrl: './addCareer.component.html',
-  styleUrls: ['./addCareer.component.css'],
   standalone: true,
-  imports: [MatFormFieldModule, MatButtonModule, FormsModule, CommonModule, ReactiveFormsModule, MatInputModule, MatOption, MatSelectModule]
+  imports: [ReactiveFormsModule],
 })
-export class AddCareerComponent  {
-  private careerService : CareerService = inject(CareerService);
-  private notificationService : NotificationService = inject(NotificationService);
-  
-  public careerContextList: string[] = Object.keys(CareerContext);
+export class AddCareerComponent {
+  private dialogRef = inject(DialogRef<Career | undefined>);
+  private readonly existingCareer = inject(DIALOG_DATA, { optional: true }) as Career | null;
+  private careerService = inject(CareerService);
+  private notificationService = inject(NotificationService);
 
-  public careerForm : FormGroup = new FormGroup({
-    name: new FormControl('', [Validators.required]),
-    place: new FormControl('', [Validators.required]),
-    beginDate: new FormControl(new Date(), [Validators.required]),
-    endDate: new FormControl(new Date()),
-    description: new FormControl('', [Validators.required]),
-    context: new FormControl(CareerContext.CDD, [Validators.required]),
-    shortDescription: new FormControl('', [Validators.required])
+  public careerContextList = Object.values(CareerContext);
+  public isEditing = !!this.existingCareer;
+
+  public careerForm = new FormGroup({
+    name: new FormControl(this.existingCareer?.name ?? '', { nonNullable: true, validators: [Validators.required, Validators.maxLength(25)] }),
+    place: new FormControl(this.existingCareer?.place ?? '', { nonNullable: true, validators: [Validators.required, Validators.maxLength(250)] }),
+    description: new FormControl(this.existingCareer?.description ?? '', { nonNullable: true, validators: [Validators.required, Validators.maxLength(1000)] }),
+    beginDate: new FormControl(this.toDateInputValue(this.existingCareer?.beginDate ?? new Date()), {
+      nonNullable: true,
+      validators: [Validators.required],
+    }),
+    endDate: new FormControl(this.existingCareer?.endDate ? this.toDateInputValue(this.existingCareer.endDate) : ''),
+    context: new FormControl(this.existingCareer?.context ?? CareerContext.CDI, { nonNullable: true, validators: [Validators.required] }),
+    shortDescription: new FormControl(this.existingCareer?.shortDescription ?? '', {
+      nonNullable: true,
+      validators: [Validators.required, Validators.maxLength(100)],
+    })
   });
 
   async onSubmit() {
-    const career : Career = {
-      Name: this.careerForm.value.name,
-      Place: this.careerForm.value.place,
-      BeginDate: this.careerForm.value.beginDate,
-      EndDate: this.careerForm.value.endDate,
-      Description: this.careerForm.value.description,
-      Context: this.careerForm.value.context,
-      ShortDescription: this.careerForm.value.shortDescription
+    if (this.careerForm.invalid) return;
+
+    const career: Career = {
+      ...(this.existingCareer ?? {}),
+      name: this.careerForm.controls.name.value,
+      place: this.careerForm.controls.place.value,
+      description: this.careerForm.controls.description.value,
+      beginDate: new Date(this.careerForm.controls.beginDate.value),
+      endDate: this.careerForm.controls.endDate.value ? new Date(this.careerForm.controls.endDate.value) : undefined,
+      context: this.careerForm.controls.context.value,
+      shortDescription: this.careerForm.controls.shortDescription.value
     };
-    const response = await this.careerService.addAsync(career);
-    console.log(response);
-    this.notificationService.success("Gooood");
+
+    try {
+      let response: Career;
+      if (this.existingCareer?.id) {
+        await this.careerService.updateAsync(this.existingCareer.id, career);
+        response = career;
+      } else {
+        response = await this.careerService.addAsync(career);
+      }
+      this.notificationService.success(this.isEditing ? 'Expérience modifiée.' : 'Expérience créée.');
+      this.dialogRef.close(response);
+    } catch {
+      this.notificationService.error(this.isEditing
+        ? "Impossible de modifier l'expérience."
+        : "Impossible de créer l'expérience.");
+    }
   }
 
+  closeDialog() {
+    this.dialogRef.close();
+  }
+
+  private toDateInputValue(date: Date | string): string {
+    return new Date(date).toISOString().split('T')[0];
+  }
 }
- 

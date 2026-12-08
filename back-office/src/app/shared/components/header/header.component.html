@@ -1,10 +1,56 @@
-<nav class="navbar">
-   <ul class="navbar-links">
-      <li><a [routerLink]="routesConfig.HOME">Home</a></li>
-      <li><a [routerLink]="routesConfig.PROJECTS">Projects</a></li>
-      <li><a [routerLink]="routesConfig.CAREERS">Careers</a></li>
-      <li><a [routerLink]="routesConfig.TOOLS">Tools</a></li>
-      <li><a [routerLink]="routesConfig.SKILLS">Skills</a></li>
-      <li><a [routerLink]="routesConfig.DEGREES">Degrees</a></li>
-   </ul>
+<nav class="sticky top-0 z-10 border-b border-slate-800 bg-slate-900/80 backdrop-blur">
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+    <span class="text-lg font-semibold tracking-tight text-white">Portfolio</span>
+
+    <ul class="flex items-center gap-1 text-sm text-slate-400">
+      <li>
+        <a [routerLink]="routesConfig.HOME" routerLinkActive="text-white bg-slate-800"
+          class="rounded-md px-3 py-2 transition hover:bg-slate-800 hover:text-white">
+          Home
+        </a>
+      </li>
+      <li>
+        <a [routerLink]="routesConfig.PROJECTS" routerLinkActive="text-white bg-slate-800"
+          class="rounded-md px-3 py-2 transition hover:bg-slate-800 hover:text-white">
+          Projects
+        </a>
+      </li>
+      <li>
+        <a [routerLink]="routesConfig.CAREERS" routerLinkActive="text-white bg-slate-800"
+          class="rounded-md px-3 py-2 transition hover:bg-slate-800 hover:text-white">
+          Careers
+        </a>
+      </li>
+      <li>
+        <a [routerLink]="routesConfig.TOOLS" routerLinkActive="text-white bg-slate-800"
+          class="rounded-md px-3 py-2 transition hover:bg-slate-800 hover:text-white">
+          Tools
+        </a>
+      </li>
+      <li>
+        <a [routerLink]="routesConfig.SKILLS" routerLinkActive="text-white bg-slate-800"
+          class="rounded-md px-3 py-2 transition hover:bg-slate-800 hover:text-white">
+          Skills
+        </a>
+      </li>
+      <li>
+        <a [routerLink]="routesConfig.DEGREES" routerLinkActive="text-white bg-slate-800"
+          class="rounded-md px-3 py-2 transition hover:bg-slate-800 hover:text-white">
+          Degrees
+        </a>
+      </li>
+      <li>
+        <a [routerLink]="routesConfig.SETTINGS" routerLinkActive="text-white bg-slate-800"
+          class="rounded-md px-3 py-2 text-slate-500 transition hover:bg-slate-800 hover:text-white">
+          Settings
+        </a>
+      </li>
+      <li>
+        <button type="button" (click)="logout()"
+          class="rounded-md px-3 py-2 text-slate-500 transition hover:bg-slate-800 hover:text-white">
+          Se déconnecter
+        </button>
+      </li>
+    </ul>
+  </div>
 </nav>

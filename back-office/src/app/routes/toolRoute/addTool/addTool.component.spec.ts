@@ -1,4 +1,5 @@
 import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { DialogRef } from '@angular/cdk/dialog';
 
 import { AddToolComponent } from './addTool.component';
 
@@ -8,7 +9,8 @@ describe('AddToolComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ AddToolComponent ]
+      imports: [ AddToolComponent ],
+      providers: [{ provide: DialogRef, useValue: { close: jasmine.createSpy('close') } }],
     })
     .compileComponents();
   }));
